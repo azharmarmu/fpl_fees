@@ -134,9 +134,9 @@ Map<String, Season2NrrTotals> season2NrrFromMatches(
 
 /// Last 5 completed results (Week 13 washouts omitted, matching CricHeroes).
 const _season2Last5 = {
-  kTeamGb: 'W-W-W-L-L',
-  kTeamOx: 'W-W-L-W-W',
-  kTeamAvengers: 'L-L-L-L-W',
+  kTeamGb: 'W-L-L-W-L',
+  kTeamOx: 'L-W-W-W-W',
+  kTeamAvengers: 'L-L-W-L-L',
 };
 
 /// Points + NRR standing rows from seed scorecards (CricHeroes table rules).

@@ -125,18 +125,18 @@ void main() {
 
       final pts = season2PointsFromMatches(seed);
       // Official table matches CricHeroes: Week 13 washouts excluded (NR = 0).
-      expect(pts[kTeamGb]!.played, 26);
-      expect(pts[kTeamGb]!.points, 30);
-      expect(pts[kTeamGb]!.won, 15);
-      expect(pts[kTeamGb]!.lost, 11);
-      expect(pts[kTeamOx]!.played, 26);
-      expect(pts[kTeamOx]!.points, 30);
-      expect(pts[kTeamOx]!.won, 15);
+      expect(pts[kTeamGb]!.played, 28);
+      expect(pts[kTeamGb]!.points, 32);
+      expect(pts[kTeamGb]!.won, 16);
+      expect(pts[kTeamGb]!.lost, 12);
+      expect(pts[kTeamOx]!.played, 28);
+      expect(pts[kTeamOx]!.points, 34);
+      expect(pts[kTeamOx]!.won, 17);
       expect(pts[kTeamOx]!.lost, 11);
-      expect(pts[kTeamAvengers]!.played, 26);
+      expect(pts[kTeamAvengers]!.played, 28);
       expect(pts[kTeamAvengers]!.points, 18);
       expect(pts[kTeamAvengers]!.won, 9);
-      expect(pts[kTeamAvengers]!.lost, 17);
+      expect(pts[kTeamAvengers]!.lost, 19);
       expect(pts[kTeamGb]!.noResults, 0);
       expect(seed.where((m) => m.id.startsWith('2026-10-25')).length, 3);
     });
@@ -500,64 +500,69 @@ void main() {
       expect(p.allTeams, contains('Gully Blasters'));
     });
 
-    test('all-time most wickets is Anas (S1+S2), not guest Anas id collision',
-        () async {
+    test(
+        'all-time most wickets is Mansoor Vk (S1+S2) after Week 16; '
+        'Anas (59) not mixed with guest Anas id', () async {
       Season2Loader.clearCache();
       final leaders = await AllTimeLeaders.load();
-      expect(leaders.wickets.name, 'Anas');
-      expect(leaders.wickets.playerId, '27519438');
-      expect(leaders.wickets.value, 58);
+      expect(leaders.wickets.name, 'Mansoor Vk');
+      expect(leaders.wickets.playerId, '33116935');
+      expect(leaders.wickets.value, 60);
+      final s2 = await Season2Loader.load();
+      final anasS2 = s2.bowling.firstWhere((r) => r.name == 'Anas');
+      expect(anasS2.playerId, '27519438');
+      expect(anasS2.wickets, 10); // + 49 in Season 1 = 59 (one behind Mansoor)
     });
   });
 
   group('season2', () {
-    test('loads Season 2 leaderboards and points through Week 15', () async {
+    test('loads Season 2 leaderboards and points through Week 16', () async {
       Season2Loader.clearCache();
       final data = await Season2Loader.load();
       expect(data.batting, isNotEmpty);
       expect(data.batting.first.name, 'Azhar Marmu');
-      expect(data.batting.first.runs, 377);
+      expect(data.batting.first.runs, 384);
       expect(data.bowling.first.name, 'M S Rusfi');
-      expect(data.bowling.first.wickets, 21);
+      expect(data.bowling.first.wickets, 22);
       // Guest "Anas" (51435437) must not steal OX Anas's CricHeroes id.
       final anasBowl = data.bowling.firstWhere((r) => r.name == 'Anas');
       expect(anasBowl.playerId, '27519438');
-      expect(anasBowl.wickets, 9);
+      expect(anasBowl.wickets, 10);
       expect(data.mvp.first.name, 'M S Rusfi');
-      expect(season2Standings.first.teamName, 'Gully Blasters');
-      expect(season2Standings.first.points, 30);
-      expect(season2Standings.first.played, 26);
-      expect(season2Standings.first.won, 15);
+      expect(season2Standings.first.teamName, 'OX CC');
+      expect(season2Standings.first.points, 34);
+      expect(season2Standings.first.played, 28);
+      expect(season2Standings.first.won, 17);
       expect(season2Standings.first.lost, 11);
-      expect(season2Standings.first.nrr, 0.358);
-      expect(season2Standings.first.forScore, '1439/248.2');
-      expect(season2Standings.first.againstScore, '1350/248.2');
-      expect(season2Standings.first.last5, 'W-W-W-L-L');
-      expect(season2Standings[1].teamName, 'OX CC');
-      expect(season2Standings[1].points, 30);
-      expect(season2Standings[1].played, 26);
-      expect(season2Standings[1].won, 15);
-      expect(season2Standings[1].lost, 11);
-      expect(season2Standings[1].nrr, -0.266);
-      expect(season2Standings[1].forScore, '1349/251.1');
-      expect(season2Standings[1].againstScore, '1414/250.5');
-      expect(season2Standings[1].last5, 'W-W-L-W-W');
+      expect(season2Standings.first.nrr, -0.22);
+      expect(season2Standings.first.forScore, '1460/270.0');
+      expect(season2Standings.first.againstScore, '1524/270.5');
+      expect(season2Standings.first.last5, 'L-W-W-W-W');
+      expect(season2Standings[1].teamName, 'Gully Blasters');
+      expect(season2Standings[1].points, 32);
+      expect(season2Standings[1].played, 28);
+      expect(season2Standings[1].won, 16);
+      expect(season2Standings[1].lost, 12);
+      expect(season2Standings[1].nrr, 0.326);
+      expect(season2Standings[1].forScore, '1559/267.3');
+      expect(season2Standings[1].againstScore, '1470/267.1');
+      expect(season2Standings[1].last5, 'W-L-L-W-L');
       expect(season2Standings[2].teamName, 'Farm Avengers CC');
       expect(season2Standings[2].points, 18);
-      expect(season2Standings[2].played, 26);
+      expect(season2Standings[2].played, 28);
       expect(season2Standings[2].won, 9);
-      expect(season2Standings[2].lost, 17);
-      expect(season2Standings[2].nrr, -0.089);
-      expect(season2Standings[2].forScore, '1347/248.5');
-      expect(season2Standings[2].againstScore, '1371/249.1');
-      expect(season2Standings[2].last5, 'L-L-L-L-W');
+      expect(season2Standings[2].lost, 19);
+      expect(season2Standings[2].nrr, -0.103);
+      expect(season2Standings[2].forScore, '1480/268.5');
+      expect(season2Standings[2].againstScore, '1505/268.2');
+      expect(season2Standings[2].last5, 'L-L-W-L-L');
       final officialPts = season2PointsFromMatches(buildSeason2SeedMatches());
       expect(officialPts[kTeamGb]!.noResults, 0);
       expect(officialPts[kTeamOx]!.noResults, 0);
       expect(officialPts[kTeamAvengers]!.noResults, 0);
       expect(season2Standings.length, 3);
-      expect(Season2Meta.totalMatches, 42);
-      expect(season2WeekAwards, hasLength(13));
+      expect(Season2Meta.totalMatches, 45);
+      expect(season2WeekAwards, hasLength(14));
       expect(season2WeekAwards[0].bestPlayerName, 'MONIZ');
       expect(season2WeekAwards[0].bestTeamName, 'OX CC');
       expect(season2WeekAwards[1].bestPlayerName, 'M S Rusfi');
@@ -585,6 +590,9 @@ void main() {
       expect(season2WeekAwards[12].bestPlayerName, 'Munaf Cpm');
       expect(season2WeekAwards[12].bestTeamName, 'OX CC');
       expect(season2WeekAwards[12].weekId, '2026-11-22');
+      expect(season2WeekAwards[13].bestPlayerName, 'Aslam Hashim');
+      expect(season2WeekAwards[13].bestTeamName, 'OX CC');
+      expect(season2WeekAwards[13].weekId, '2026-11-29');
     });
 
     test('Aslam Hashim / Faizal / Fazil match CricHeroes Week 11 + scorecards',
@@ -597,18 +605,18 @@ void main() {
       Season1BowlingRow bowl(String name) =>
           data.bowling.firstWhere((r) => r.name == name);
 
-      expect(bat('Aslam Hashim').runs, 270);
-      expect(bat('Aslam Hashim').innings, 22);
+      expect(bat('Aslam Hashim').runs, 305);
+      expect(bat('Aslam Hashim').innings, 24);
       expect(bat('Aslam Hashim').playerId, '3456038');
-      expect(bowl('Aslam Hashim').wickets, 5);
+      expect(bowl('Aslam Hashim').wickets, 7);
       expect(bat('Aslam Hashim').teamName, 'OX CC');
 
-      expect(bat('Faizal').runs, 64);
+      expect(bat('Faizal').runs, 86);
       expect(bat('Faizal').playerId, '27379139');
-      expect(bowl('Faizal').wickets, 3);
+      expect(bowl('Faizal').wickets, 4);
       expect(bat('Faizal').teamName, 'Gully Blasters');
 
-      expect(bat('Fazil Farook').runs, 0);
+      expect(bat('Fazil Farook').runs, 1);
       expect(bat('Fazil Farook').playerId, '41754588');
       expect(bowl('Fazil Farook').wickets, 1);
       expect(bat('Fazil Farook').teamName, 'Farm Avengers CC');
@@ -630,23 +638,23 @@ void main() {
       expect(aslam, isNotNull);
       expect(hashim!.id, '3456038');
       expect(aslam!.id, '45134281');
-      expect(hashim.seasons['s2']!.batting!.runs, 270);
+      expect(hashim.seasons['s2']!.batting!.runs, 305);
       expect(aslam.seasons['s1']!.batting!.runs, 97);
       // Must not pull Hashim's S2 into OX Aslam.
       expect(aslam.seasons['s2']?.batting?.runs ?? 0, 0);
     });
 
-    test('CricHeroes NRR and For/Against after Week 15', () {
+    test('CricHeroes NRR and For/Against after Week 16', () {
       final nrr = season2NrrFromMatches(buildSeason2SeedMatches());
-      expect(nrr[kTeamGb]!.forDisplay, '1439/248.2');
-      expect(nrr[kTeamGb]!.againstDisplay, '1350/248.2');
-      expect(nrr[kTeamGb]!.nrr, closeTo(0.358, 0.0005));
-      expect(nrr[kTeamOx]!.forDisplay, '1349/251.1');
-      expect(nrr[kTeamOx]!.againstDisplay, '1414/250.5');
-      expect(nrr[kTeamOx]!.nrr, closeTo(-0.266, 0.0005));
-      expect(nrr[kTeamAvengers]!.forDisplay, '1347/248.5');
-      expect(nrr[kTeamAvengers]!.againstDisplay, '1371/249.1');
-      expect(nrr[kTeamAvengers]!.nrr, closeTo(-0.089, 0.0005));
+      expect(nrr[kTeamGb]!.forDisplay, '1559/267.3');
+      expect(nrr[kTeamGb]!.againstDisplay, '1470/267.1');
+      expect(nrr[kTeamGb]!.nrr, closeTo(0.326, 0.0005));
+      expect(nrr[kTeamOx]!.forDisplay, '1460/270.0');
+      expect(nrr[kTeamOx]!.againstDisplay, '1524/270.5');
+      expect(nrr[kTeamOx]!.nrr, closeTo(-0.220, 0.0005));
+      expect(nrr[kTeamAvengers]!.forDisplay, '1480/268.5');
+      expect(nrr[kTeamAvengers]!.againstDisplay, '1505/268.2');
+      expect(nrr[kTeamAvengers]!.nrr, closeTo(-0.103, 0.0005));
       final week13Only = buildSeason2Week13Matches();
       final withNr = [...buildSeason2SeedMatches()];
       expect(
@@ -657,9 +665,9 @@ void main() {
       );
     });
 
-    test('seeds Week 1–11 scorecards, Week 13 NR, and Week 14–15 results', () {
+    test('seeds Week 1–11 scorecards, Week 13 NR, and Week 14–16 results', () {
       final matches = buildSeason2SeedMatches();
-      expect(matches, hasLength(42));
+      expect(matches, hasLength(45));
       expect(
         matches.map((m) => m.id),
         containsAll([
@@ -702,10 +710,13 @@ void main() {
           'ch_28460640',
           'ch_28461906',
           'ch_28463507',
+          'ch_28611350',
+          'ch_28612731',
+          'ch_28614366',
         ]),
       );
       final played = matches.where((m) => !m.isNoResult).toList();
-      expect(played, hasLength(39));
+      expect(played, hasLength(42));
       for (final m in played) {
         expect(m.hasStructuredCard, isTrue);
         expect(m.hasPdf, isFalse);
