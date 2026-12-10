@@ -36,7 +36,7 @@ BowlingEntry _bowl(
 /// Canonical no-result text (matches [Season2Meta.schedulePolicy]).
 const kMatchNoResultText = 'No Result — 1 point each';
 
-/// All seeded Season 2 scorecards (Weeks 1–11 + Week 13 NR + Weeks 14–16).
+/// All seeded Season 2 scorecards (Weeks 1–11 + Week 13 NR + Weeks 14–17).
 List<MatchScorecard> buildSeason2SeedMatches() => [
       ...buildSeason2Week1Matches(),
       ...buildSeason2Week2Matches(),
@@ -53,6 +53,7 @@ List<MatchScorecard> buildSeason2SeedMatches() => [
       ...buildSeason2Week14Matches(),
       ...buildSeason2Week15Matches(),
       ...buildSeason2Week16Matches(),
+      ...buildSeason2Week17Matches(),
     ];
 
 /// League Week 1 (2 Aug 2026) — full CricHeroes scorecards (no PDF).
@@ -2956,5 +2957,198 @@ List<MatchScorecard> buildSeason2Week13Matches() {
     nr('2026-10-25_1', kTeamOx, kTeamGb),
     nr('2026-10-25_2', kTeamGb, kTeamAvengers),
     nr('2026-10-25_3', kTeamOx, kTeamAvengers),
+  ];
+}
+
+/// League Week 17 (6 Dec 2026) — full CricHeroes scorecards.
+List<MatchScorecard> buildSeason2Week17Matches() {
+  final date = DateTime(2026, 12, 6);
+  return [
+    MatchScorecard(
+      id: 'ch_28768268',
+      date: date,
+      teamAId: kTeamAvengers,
+      teamBId: kTeamOx,
+      teamAName: kTeamNames[kTeamAvengers]!,
+      teamBName: kTeamNames[kTeamOx]!,
+      teamAScore: '32/6 (10)',
+      teamBScore: '34/4 (6.1)',
+      resultText: 'OX CC won by 4 wickets',
+      tossText: 'Farm Avengers CC opted to bat',
+      ground: 'Farm MCK, Vellore',
+      innings: [
+        MatchInnings(
+          battingTeamId: kTeamAvengers,
+          battingTeamName: kTeamNames[kTeamAvengers]!,
+          runs: 32,
+          wickets: 6,
+          overs: '10.0',
+          batting: [
+            _bat('Mohammed Razee', 'retired out', 3, 4),
+            _bat('Munaf Cpm', 'c †Shanu b Anas', 1, 6),
+            _bat('Bava Kvs', 'c Jaseer S b Sadam', 14, 28, fours: 1),
+            _bat('Mansoor Vk', 'run out (MONIZ)', 1, 5),
+            _bat('M S Rusfi', 'run out (Sadam)', 3, 6),
+            _bat('Yousuf Ka 3star', 'not out', 3, 6),
+            _bat('Afzal Afu', 'run out (Shanu)', 5, 5),
+          ],
+          bowling: [
+            _bowl('Aslam Hashim', '2', 0, 13, 0),
+            _bowl('Anas', '2', 0, 3, 1),
+            _bowl('MONIZ', '1', 0, 3, 0),
+            _bowl('Sadam', '2', 0, 6, 1),
+            _bowl('Mohammad Hamza', '1', 0, 2, 0),
+            _bowl('Nowfal', '1', 0, 3, 0),
+            _bowl('Nasir Thala', '1', 0, 2, 0),
+          ],
+        ),
+        MatchInnings(
+          battingTeamId: kTeamOx,
+          battingTeamName: kTeamNames[kTeamOx]!,
+          runs: 34,
+          wickets: 4,
+          overs: '6.1',
+          batting: [
+            _bat('Shanu', 'run out (Munaf Cpm)', 11, 9, fours: 1),
+            _bat('MONIZ', 'b M S Rusfi', 0, 2),
+            _bat('Aslam Hashim', 'retired out', 4, 8),
+            _bat('Nasir Thala', 'c †Mohammed Razee b Munaf Cpm', 2, 8),
+            _bat('Sadam', 'not out', 12, 8),
+            _bat('Jaseer S', 'not out', 0, 2),
+          ],
+          bowling: [
+            _bowl('M S Rusfi', '2', 0, 9, 1),
+            _bowl('Afzal Afu', '1', 0, 7, 0),
+            _bowl('Mansoor Vk', '1', 0, 1, 0),
+            _bowl('Munaf Cpm', '1', 0, 3, 1),
+            _bowl('Mohammed Ameer', '1', 0, 12, 0),
+            _bowl('Bava Kvs', '0.1', 0, 2, 0),
+          ],
+        ),
+      ],
+    ),
+    MatchScorecard(
+      id: 'ch_28769437',
+      date: date,
+      teamAId: kTeamGb,
+      teamBId: kTeamAvengers,
+      teamAName: kTeamNames[kTeamGb]!,
+      teamBName: kTeamNames[kTeamAvengers]!,
+      teamAScore: '70/1 (10)',
+      teamBScore: '56/5 (10)',
+      resultText: 'Gully Blasters won by 14 runs',
+      tossText: 'Gully Blasters opted to bat',
+      ground: 'Farm MCK, Vellore',
+      innings: [
+        MatchInnings(
+          battingTeamId: kTeamGb,
+          battingTeamName: kTeamNames[kTeamGb]!,
+          runs: 70,
+          wickets: 1,
+          overs: '10.0',
+          batting: [
+            _bat('Azhar Marmu', 'not out', 39, 35, fours: 2),
+            _bat('Anju', 'c Baari b M S Rusfi', 16, 14),
+            _bat('Ajaz', 'not out', 13, 11),
+          ],
+          bowling: [
+            _bowl('M S Rusfi', '2', 0, 10, 1),
+            _bowl('Afzal Afu', '1', 0, 12, 0),
+            _bowl('Mansoor Vk', '2', 0, 10, 0),
+            _bowl('Munaf Cpm', '2', 0, 15, 0),
+            _bowl('Yousuf Ka 3star', '1', 0, 7, 0),
+            _bowl('Mohammed Ameer', '1', 0, 7, 0),
+            _bowl('Mohammed Razee', '1', 0, 9, 0),
+          ],
+        ),
+        MatchInnings(
+          battingTeamId: kTeamAvengers,
+          battingTeamName: kTeamNames[kTeamAvengers]!,
+          runs: 56,
+          wickets: 5,
+          overs: '10.0',
+          batting: [
+            _bat('Munaf Cpm', 'c †Immu b Ajaz', 0, 2),
+            _bat('M S Rusfi', 'retired out', 8, 9, fours: 1),
+            _bat('Bava Kvs', 'c Vishnu b Ajaz', 15, 28),
+            _bat('Mohammed Razee', 'retired out', 30, 15, fours: 3, sixes: 2),
+            _bat('Mohammed Ameer', 'b Ajaz', 0, 1),
+            _bat('Afzal Afu', 'not out', 1, 3),
+            _bat('Baari', 'not out', 0, 2),
+          ],
+          bowling: [
+            _bowl('Ajaz', '2', 0, 5, 3),
+            _bowl('Immu', '2', 0, 7, 0),
+            _bowl('Vishnu', '1', 0, 4, 0),
+            _bowl('Gokul', '1', 0, 5, 0),
+            _bowl('Faizal', '1', 0, 6, 0),
+            _bowl('MD Zabeer', '1', 0, 2, 0),
+            _bowl('Irshad Ali', '1', 0, 14, 0),
+            _bowl('Anas Jr', '1', 0, 13, 0),
+          ],
+        ),
+      ],
+    ),
+    MatchScorecard(
+      id: 'ch_28771041',
+      date: date,
+      teamAId: kTeamOx,
+      teamBId: kTeamGb,
+      teamAName: kTeamNames[kTeamOx]!,
+      teamBName: kTeamNames[kTeamGb]!,
+      teamAScore: '48/7 (10)',
+      teamBScore: '51/2 (5.1)',
+      resultText: 'Gully Blasters won by 7 wickets',
+      tossText: 'OX CC opted to bat',
+      ground: 'Farm MCK, Vellore',
+      innings: [
+        MatchInnings(
+          battingTeamId: kTeamOx,
+          battingTeamName: kTeamNames[kTeamOx]!,
+          runs: 48,
+          wickets: 7,
+          overs: '10.0',
+          batting: [
+            _bat('Shanu', 'run out (Ajaz)', 5, 11),
+            _bat('Nowfal', 'c †Immu b Vishnu', 6, 9),
+            _bat('Aslam Hashim', 'b Faizal', 2, 3),
+            _bat('Sadam', 'retired hurt', 16, 15, fours: 1, sixes: 1),
+            _bat('MONIZ', 'c Anas Jr b Gokul', 6, 9, fours: 1),
+            _bat('Anas', 'c Faizal b Vishnu', 3, 5),
+            _bat('Nasir Thala', 'c Azhar Marmu b Vishnu', 0, 1),
+            _bat('Jaseer S', 'run out (Ajaz / Anju)', 5, 6),
+            _bat('Mohammad Hamza', 'not out', 1, 1),
+          ],
+          bowling: [
+            _bowl('Immu', '2', 0, 12, 0),
+            _bowl('Ajaz', '2', 0, 11, 0),
+            _bowl('Vishnu', '2', 0, 6, 3),
+            _bowl('Faizal', '1', 0, 3, 1),
+            _bowl('MD Zabeer', '1', 0, 7, 0),
+            _bowl('Gokul', '1', 0, 3, 1),
+            _bowl('Anju', '1', 0, 6, 0),
+          ],
+        ),
+        MatchInnings(
+          battingTeamId: kTeamGb,
+          battingTeamName: kTeamNames[kTeamGb]!,
+          runs: 51,
+          wickets: 2,
+          overs: '5.1',
+          batting: [
+            _bat('Azhar Marmu', 'b Sadam', 22, 16, fours: 3),
+            _bat('Anju', 'c Aslam Hashim b Sadam', 6, 4, fours: 1),
+            _bat('Immu', 'not out', 14, 7, sixes: 1),
+            _bat('Gokul', 'not out', 2, 4),
+          ],
+          bowling: [
+            _bowl('MONIZ', '1', 0, 13, 0),
+            _bowl('Anas', '1.1', 0, 15, 0),
+            _bowl('Sadam', '2', 0, 11, 2),
+            _bowl('Aslam Hashim', '1', 0, 8, 0),
+          ],
+        ),
+      ],
+    ),
   ];
 }

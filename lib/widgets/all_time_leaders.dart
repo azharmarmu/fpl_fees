@@ -13,12 +13,57 @@ class StatLeader {
     required this.teamLabel,
     required this.value,
     this.playerId,
+    this.tied = const [],
   });
 
   final String name;
   final String teamLabel;
   final int value;
   final String? playerId;
+
+  /// Every player at the top value (one entry when no tie).
+  final List<StatLeader> tied;
+
+  bool get isTie => tied.length > 1;
+
+  /// Picks the max [value] and merges everyone tied at that value.
+  static StatLeader topAmong(Iterable<StatLeader> leaders) {
+    final list = leaders.toList();
+    if (list.isEmpty) {
+      throw StateError('topAmong called with no leaders');
+    }
+    final max = list.map((e) => e.value).reduce((a, b) => a > b ? a : b);
+    return mergeTied(list.where((e) => e.value == max));
+  }
+
+  /// Stable display: sorted names joined with " & ".
+  static StatLeader mergeTied(Iterable<StatLeader> leaders) {
+    final sorted = leaders.toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
+    if (sorted.length == 1) {
+      final one = sorted.first;
+      return StatLeader(
+        name: one.name,
+        teamLabel: one.teamLabel,
+        value: one.value,
+        playerId: one.playerId,
+        tied: [one],
+      );
+    }
+    final teams = <String>{};
+    for (final e in sorted) {
+      if (e.teamLabel.isNotEmpty) {
+        teams.addAll(e.teamLabel.split(' · '));
+      }
+    }
+    return StatLeader(
+      name: sorted.map((e) => e.name).join(' & '),
+      teamLabel: teams.join(' · '),
+      value: sorted.first.value,
+      playerId: null,
+      tied: sorted,
+    );
+  }
 }
 
 /// Season 2 top batter & bowler from bundled CSVs (updated each deploy).
@@ -49,22 +94,27 @@ class SeasonLeaders extends StatelessWidget {
     if (a.batting.isEmpty || a.bowling.isEmpty) {
       throw StateError('Season 2 leaderboards empty');
     }
-    final bat = a.batting.first;
-    final bowl = a.bowling.first;
-    return (
-      runs: StatLeader(
-        name: bat.name,
-        teamLabel: bat.teamName,
-        value: bat.runs,
-        playerId: bat.playerId,
-      ),
-      wickets: StatLeader(
-        name: bowl.name,
-        teamLabel: bowl.teamName,
-        value: bowl.wickets,
-        playerId: bowl.playerId,
+    final runs = StatLeader.topAmong(
+      a.batting.map(
+        (bat) => StatLeader(
+          name: bat.name,
+          teamLabel: bat.teamName,
+          value: bat.runs,
+          playerId: bat.playerId,
+        ),
       ),
     );
+    final wickets = StatLeader.topAmong(
+      a.bowling.map(
+        (bowl) => StatLeader(
+          name: bowl.name,
+          teamLabel: bowl.teamName,
+          value: bowl.wickets,
+          playerId: bowl.playerId,
+        ),
+      ),
+    );
+    return (runs: runs, wickets: wickets);
   }
 
   static Future<({StatLeader runs, StatLeader wickets})?>
@@ -73,8 +123,8 @@ class SeasonLeaders extends StatelessWidget {
         await FirebaseFirestore.instance.collection('statPlayers').get();
     if (snap.docs.isEmpty) return null;
 
-    StatLeader? topRuns;
-    StatLeader? topWkts;
+    final runLeaders = <StatLeader>[];
+    final wktLeaders = <StatLeader>[];
 
     for (final doc in snap.docs) {
       final p = CareerPlayer.fromJson(doc.data());
@@ -85,26 +135,33 @@ class SeasonLeaders extends StatelessWidget {
       final teamLabel = s.primaryTeamName.isNotEmpty
           ? s.primaryTeamName
           : (s.teams.isEmpty ? '' : s.teams.first);
-      if (runs > 0 && (topRuns == null || runs > topRuns.value)) {
-        topRuns = StatLeader(
-          name: p.name,
-          teamLabel: teamLabel,
-          value: runs,
-          playerId: p.id,
+      if (runs > 0) {
+        runLeaders.add(
+          StatLeader(
+            name: p.name,
+            teamLabel: teamLabel,
+            value: runs,
+            playerId: p.id,
+          ),
         );
       }
-      if (wickets > 0 && (topWkts == null || wickets > topWkts.value)) {
-        topWkts = StatLeader(
-          name: p.name,
-          teamLabel: teamLabel,
-          value: wickets,
-          playerId: p.id,
+      if (wickets > 0) {
+        wktLeaders.add(
+          StatLeader(
+            name: p.name,
+            teamLabel: teamLabel,
+            value: wickets,
+            playerId: p.id,
+          ),
         );
       }
     }
 
-    if (topRuns == null || topWkts == null) return null;
-    return (runs: topRuns, wickets: topWkts);
+    if (runLeaders.isEmpty || wktLeaders.isEmpty) return null;
+    return (
+      runs: StatLeader.topAmong(runLeaders),
+      wickets: StatLeader.topAmong(wktLeaders),
+    );
   }
 
   @override
@@ -223,28 +280,35 @@ class AllTimeLeaders extends StatelessWidget {
       throw StateError('Bundled all-time leaderboards empty');
     }
 
-    final topRuns = runsByKey.values.reduce((a, b) => a.value >= b.value ? a : b);
-    final topWkts = wktsByKey.values.reduce((a, b) => a.value >= b.value ? a : b);
-    return (runs: topRuns, wickets: topWkts);
+    return (
+      runs: StatLeader.topAmong(runsByKey.values),
+      wickets: StatLeader.topAmong(wktsByKey.values),
+    );
   }
 
   static Future<({StatLeader runs, StatLeader wickets})>
       _fromSeason1Assets() async {
     final a = await Season1Loader.load();
-    final bat = a.batting.first;
-    final bowl = a.bowling.first;
     return (
-      runs: StatLeader(
-        name: bat.name,
-        teamLabel: bat.teamName,
-        value: bat.runs,
-        playerId: bat.playerId,
+      runs: StatLeader.topAmong(
+        a.batting.map(
+          (bat) => StatLeader(
+            name: bat.name,
+            teamLabel: bat.teamName,
+            value: bat.runs,
+            playerId: bat.playerId,
+          ),
+        ),
       ),
-      wickets: StatLeader(
-        name: bowl.name,
-        teamLabel: bowl.teamName,
-        value: bowl.wickets,
-        playerId: bowl.playerId,
+      wickets: StatLeader.topAmong(
+        a.bowling.map(
+          (bowl) => StatLeader(
+            name: bowl.name,
+            teamLabel: bowl.teamName,
+            value: bowl.wickets,
+            playerId: bowl.playerId,
+          ),
+        ),
       ),
     );
   }
@@ -255,8 +319,8 @@ class AllTimeLeaders extends StatelessWidget {
         await FirebaseFirestore.instance.collection('statPlayers').get();
     if (snap.docs.isEmpty) return null;
 
-    StatLeader? topRuns;
-    StatLeader? topWkts;
+    final runLeaders = <StatLeader>[];
+    final wktLeaders = <StatLeader>[];
 
     for (final doc in snap.docs) {
       final p = CareerPlayer.fromJson(doc.data());
@@ -269,27 +333,33 @@ class AllTimeLeaders extends StatelessWidget {
         wickets += s.bowling?.wickets ?? 0;
       }
       final teamLabel = teams.isEmpty ? '' : teams.join(' · ');
-      if (topRuns == null || runs > topRuns.value) {
-        topRuns = StatLeader(
-          name: p.name,
-          teamLabel: teamLabel,
-          value: runs,
-          playerId: p.id,
+      if (runs > 0) {
+        runLeaders.add(
+          StatLeader(
+            name: p.name,
+            teamLabel: teamLabel,
+            value: runs,
+            playerId: p.id,
+          ),
         );
       }
-      if (topWkts == null || wickets > topWkts.value) {
-        topWkts = StatLeader(
-          name: p.name,
-          teamLabel: teamLabel,
-          value: wickets,
-          playerId: p.id,
+      if (wickets > 0) {
+        wktLeaders.add(
+          StatLeader(
+            name: p.name,
+            teamLabel: teamLabel,
+            value: wickets,
+            playerId: p.id,
+          ),
         );
       }
     }
 
-    if (topRuns == null || topWkts == null) return null;
-    if (topRuns.value == 0 && topWkts.value == 0) return null;
-    return (runs: topRuns, wickets: topWkts);
+    if (runLeaders.isEmpty || wktLeaders.isEmpty) return null;
+    final runs = StatLeader.topAmong(runLeaders);
+    final wickets = StatLeader.topAmong(wktLeaders);
+    if (runs.value == 0 && wickets.value == 0) return null;
+    return (runs: runs, wickets: wickets);
   }
 
   @override
@@ -402,21 +472,25 @@ class _LeaderBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final canOpenProfile = !leader.isTie && leader.playerId != null;
+
     return Material(
       color: const Color(0xFF1A2E20),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => StatPlayerScreen(
-              playerId: leader.playerId,
-              playerName: leader.name,
-              cloudEnabled: cloudEnabled,
-            ),
-          ),
-        ),
+        onTap: canOpenProfile
+            ? () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => StatPlayerScreen(
+                      playerId: leader.playerId,
+                      playerName: leader.name,
+                      cloudEnabled: cloudEnabled,
+                    ),
+                  ),
+                )
+            : null,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -446,7 +520,7 @@ class _LeaderBox extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 leader.name,
-                maxLines: 1,
+                maxLines: leader.isTie ? 2 : 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Colors.white,

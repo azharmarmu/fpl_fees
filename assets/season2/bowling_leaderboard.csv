@@ -1,39 +1,40 @@
 player_id,name,team_id,team_name,total_match,innings,total_wickets,balls,highest_wicket,economy,SR,maidens,avg,runs,bowling_style,overs,dot_balls
-23802583,M S Rusfi,14305848,Farm Avengers CC,28,28,22,333,3,4.63,15.14,3,11.68,257,Right-arm medium,55.3,190
-33116935,Mansoor Vk,14305848,Farm Avengers CC,28,28,19,250,2,5.81,13.16,0,12.74,242,Right-arm medium,41.4,123
-41754509,Afzal Afu,14305848,Farm Avengers CC,28,26,17,240,2,5.48,14.12,2,12.88,219,Right-arm medium,40.0,127
-41692561,Munaf Cpm,10521995,Gully Blasters,26,25,16,186,3,5.97,11.62,0,11.56,185,Right-arm medium,31.0,85
-9072852,Ajaz,10521995,Gully Blasters,24,23,13,241,3,4.90,18.54,0,15.15,197,Right-arm medium,40.1,129
+23802583,M S Rusfi,14305848,Farm Avengers CC,30,30,24,357,3,4.64,14.88,3,11.5,276,Right-arm medium,59.3,201
+33116935,Mansoor Vk,14305848,Farm Avengers CC,30,30,19,268,2,5.66,14.11,0,13.32,253,Right-arm medium,44.4,134
+41754509,Afzal Afu,14305848,Farm Avengers CC,30,28,17,252,2,5.67,14.82,2,14,238,Right-arm medium,42.0,130
+41692561,Munaf Cpm,10521995,Gully Blasters,28,27,17,204,3,5.97,12.00,0,11.94,203,Right-arm medium,34.0,91
+9072852,Ajaz,10521995,Gully Blasters,26,25,16,265,3,4.82,16.56,0,13.31,213,Right-arm medium,44.1,145
 41828992,Siraj,10521833,OX CC,28,28,13,281,2,5.77,21.62,4,20.77,270,Right-arm medium,46.5,144
+3450480,Sadam,10521833,OX CC,22,21,12,238,3,4.94,19.83,0,16.33,196,Right-arm fast,39.4,119
+27519438,Anas,10521833,OX CC,30,29,11,331,2,5.40,30.09,1,27.09,298,Right-arm medium,55.1,176
 42791863,Md Saif,10521995,Gully Blasters,12,12,10,138,3,5.09,13.80,0,11.7,117,Right-arm fast,23.0,85
-27519438,Anas,10521833,OX CC,28,27,10,312,2,5.38,31.20,1,28,280,Right-arm medium,52.0,163
-41989291,Yousuf Ka 3star,14305848,Farm Avengers CC,28,23,10,151,3,6.08,15.10,1,15.3,153,Left-arm medium,25.1,79
-3450480,Sadam,10521833,OX CC,20,19,9,214,3,5.02,23.78,0,19.89,179,Right-arm fast,35.4,103
-5538968,Immu,10521995,Gully Blasters,12,11,7,115,5,4.80,16.43,1,13.14,92,Right-arm medium,19.1,66
-3456038,Aslam Hashim,10521995,Gully Blasters,24,22,7,162,2,5.26,23.14,1,20.29,142,Right-arm medium,27.0,82
+41989291,Yousuf Ka 3star,14305848,Farm Avengers CC,30,24,10,157,3,6.11,15.70,1,16,160,Left-arm medium,26.1,81
+5538968,Immu,10521995,Gully Blasters,14,13,7,139,5,4.79,19.86,1,15.86,111,Right-arm medium,23.1,81
+3456038,Aslam Hashim,10521995,Gully Blasters,26,24,7,180,2,5.43,25.71,1,23.29,163,Right-arm medium,30.0,86
 33112269,Mohammed Ali Mc,10521995,Gully Blasters,26,16,7,109,2,6.61,15.57,0,17.14,120,Left-arm medium,18.1,54
-9419267,Nasir Thala,10521833,OX CC,20,14,7,81,2,8.15,11.57,0,15.71,110,Right-arm medium,13.3,33
-33111878,Moniz,10521833,OX CC,16,16,6,192,2,4.53,32.00,2,24.17,145,Right-arm fast,32.0,118
-41744035,Mohammad Hamza,10521833,OX CC,22,20,6,115,2,5.27,19.17,0,16.83,101,Right-arm fast,19.1,54
-3450482,Anju,10521995,Gully Blasters,22,20,6,168,2,5.86,28.00,2,27.33,164,Left-arm medium,28.0,92
+9419267,Nasir Thala,10521833,OX CC,22,15,7,87,2,7.72,12.43,0,16,112,Right-arm medium,14.3,37
+33111878,Moniz,10521833,OX CC,18,18,6,204,2,4.74,34.00,2,26.83,161,Right-arm fast,34.0,123
+41744035,Mohammad Hamza,10521833,OX CC,24,21,6,121,2,5.11,20.17,0,17.17,103,Right-arm fast,20.1,59
+3450482,Anju,10521995,Gully Blasters,24,21,6,174,2,5.86,29.00,2,28.33,170,Left-arm medium,29.0,94
 9419207,Syed Molana,10521995,Gully Blasters,7,7,5,75,2,4.00,15.00,1,10,50,Right-arm medium,12.3,48
-13346088,Azhar Marmu,10521995,Gully Blasters,26,16,5,101,1,5.82,20.20,1,19.6,98,Right-arm medium,16.5,50
-41721476,Anas Jr,10521995,Gully Blasters,27,23,5,180,2,7.20,36.00,0,43.2,216,Right-arm medium,30.0,84
-41721387,Md Zabeer,10521995,Gully Blasters,14,13,4,120,2,4.00,30.00,1,20,80,Right-arm fast,20.0,65
-27379139,Faizal,10521833,OX CC,26,11,4,72,1,5.75,18.00,0,17.25,69,Right-arm medium,12.0,37
+27379139,Faizal,10521833,OX CC,28,13,5,84,1,5.57,16.80,0,15.6,78,Right-arm medium,14.0,44
+13346088,Azhar Marmu,10521995,Gully Blasters,28,17,5,101,1,5.82,20.20,1,19.6,98,Right-arm medium,16.5,50
+41721476,Anas Jr,10521995,Gully Blasters,29,24,5,186,2,7.39,37.20,0,45.8,229,Right-arm medium,31.0,87
+51632875,Vishnu,10521833,OX CC,5,3,4,24,3,3.25,6.00,0,3.25,13,-,4.0,16
+41721387,Md Zabeer,10521995,Gully Blasters,16,15,4,132,2,4.05,33.00,1,22.25,89,Right-arm fast,22.0,72
 16531079,Jawad A,14305848,Farm Avengers CC,4,4,4,40,3,6.60,10.00,0,11,44,Right-arm fast,6.4,15
-33133780,Mohammed Razee,14305848,Farm Avengers CC,27,20,4,130,1,6.97,32.50,0,37.75,151,Right-arm medium,21.4,64
-33112864,Irshad Ali,10521995,Gully Blasters,22,11,4,59,1,7.02,14.75,0,17.25,69,Right-arm medium,9.5,29
+33133780,Mohammed Razee,14305848,Farm Avengers CC,29,21,4,136,1,7.06,34.00,0,40,160,Right-arm medium,22.4,64
+33112864,Irshad Ali,10521995,Gully Blasters,24,12,4,65,1,7.66,16.25,0,20.75,83,Right-arm medium,10.5,30
 42947960,Praveen,14305848,Farm Avengers CC,7,6,2,42,1,5.14,21.00,0,18,36,Right-arm fast,7.0,21
-41692880,Nowfal,10521833,OX CC,26,21,2,125,1,5.81,62.50,0,60.5,121,Left-arm fast,20.5,52
+41692880,Nowfal,10521833,OX CC,28,22,2,131,1,5.68,65.50,0,62,124,Left-arm fast,21.5,56
 41753008,Mohammed Arif,10521995,Gully Blasters,12,4,2,24,1,6.50,12.00,0,13,26,Right-arm medium,4.0,11
 53138478,Mufeed,14305848,Farm Avengers CC,21,10,2,57,1,7.47,28.50,0,35.5,71,Right-arm fast,9.3,24
 9419259,Imthiyas,10521833,OX CC,2,2,1,12,1,2.00,12.00,0,4,4,Left-arm medium,2.0,9
-51632875,Vishnu,10521833,OX CC,3,1,1,6,1,3.00,6.00,0,3,3,-,1.0,4
 33112173,Syed Shibli,14305848,Farm Avengers CC,6,4,1,31,1,5.03,31.00,0,26,26,Right-arm fast,5.1,19
-41721419,Jaseer S,10521833,OX CC,24,6,1,36,1,6.00,36.00,1,36,36,Left-arm fast,6.0,18
-41972628,Shanu,10521833,OX CC,24,7,1,42,1,6.71,42.00,0,47,47,Right-arm medium,7.0,18
+41721419,Jaseer S,10521833,OX CC,26,6,1,36,1,6.00,36.00,1,36,36,Left-arm fast,6.0,18
+41972628,Shanu,10521833,OX CC,26,7,1,42,1,6.71,42.00,0,47,47,Right-arm medium,7.0,18
 14542156,Niyaz,14305848,Farm Avengers CC,14,2,1,12,1,7.00,12.00,0,14,14,Right-arm medium,2.0,4
+30938839,Gokul,10521995,Gully Blasters,14,4,1,24,1,7.25,24.00,0,29,29,Right-arm medium,4.0,10
 41754588,Fazil Farook,10521833,OX CC,6,3,1,17,1,7.76,17.00,0,22,22,Right-arm fast,2.5,7
 9419293,Mubarak,10521833,OX CC,2,1,1,6,1,9.00,6.00,0,9,9,Right-arm fast,1.0,3
 41721426,Raheem,14305848,Farm Avengers CC,1,1,0,4,0,0.00,0.00,0,0,0,Right-arm fast,0.4,4
@@ -44,18 +45,18 @@ player_id,name,team_id,team_name,total_match,innings,total_wickets,balls,highest
 44045808,Mulla,10521995,Gully Blasters,5,1,0,6,0,6.00,0.00,0,0,6,Right-arm fast,1.0,3
 51435437,Anas,14305848,Farm Avengers CC,2,2,0,12,0,6.00,0.00,0,0,12,Right-arm medium,2.0,6
 31091273,Abishek K,10521995,Gully Blasters,6,6,0,42,0,7.14,0.00,0,0,50,Right-arm fast,7.0,15
-33116981,Bava Kvs,14305848,Farm Avengers CC,28,4,0,24,0,7.25,0.00,0,0,29,Right-arm fast,4.0,10
+33116981,Bava Kvs,14305848,Farm Avengers CC,30,5,0,25,0,7.44,0.00,0,0,31,Right-arm fast,4.1,10
 54349471,Yusuf ,14305848,Farm Avengers CC,2,2,0,12,0,7.50,0.00,0,0,15,-,2.0,6
 21879177,Mohammed Rafi,10521995,Gully Blasters,2,1,0,6,0,8.00,0.00,0,0,8,Right-arm Off Break,1.0,3
 55502032,Basith,10521995,Gully Blasters,2,1,0,6,0,9.00,0.00,0,0,9,-,1.0,1
-54822932,Mohammed Ameer,14305848,Farm Avengers CC,2,2,0,12,0,10.50,0.00,0,0,21,Right-arm medium,2.0,4
-30938839,Gokul,10521995,Gully Blasters,12,2,0,12,0,10.50,0.00,0,0,21,Right-arm medium,2.0,2
+54822932,Mohammed Ameer,14305848,Farm Avengers CC,4,4,0,24,0,10.00,0.00,0,0,40,Right-arm medium,4.0,6
 53372145,Yeshwanth,10521833,OX CC,2,2,0,12,0,12.50,0.00,0,0,25,Right-arm medium,2.0,2
 20358416,Giftson T,10521833,OX CC,10,2,0,8,0,18.00,0.00,0,0,24,Right-arm medium,1.2,1
+55691711,Baari,14305848,Farm Avengers CC,2,0,,,,0.00,0.00,0,0,0,-,0.0,0
+54198419,Salim,10521995,Gully Blasters,3,0,,,,0.00,0.00,0,0,0,-,0.0,0
+53592152,Likith,10521995,Gully Blasters,3,0,,,,0.00,0.00,0,0,0,-,0.0,0
 3451400,Wasim Akram,14305848,Farm Avengers CC,4,0,,,,0.00,0.00,0,0,0,-,0.0,0
 42402540,Sabith Zakan,14305848,Farm Avengers CC,1,0,,,,0.00,0.00,0,0,0,-,0.0,0
-53592152,Likith,10521995,Gully Blasters,3,0,,,,0.00,0.00,0,0,0,-,0.0,0
-54198419,Salim,10521995,Gully Blasters,3,0,,,,0.00,0.00,0,0,0,-,0.0,0
 41920317,Arul,14305848,Farm Avengers CC,3,0,,,,0.00,0.00,0,0,0,Right-arm fast,0.0,0
-41803927,Mohammed Irfan,10521995,Gully Blasters,2,0,,,,0.00,0.00,0,0,0,Right-arm fast,0.0,0
 33813344,Mohammed Rahoof,14305848,Farm Avengers CC,2,0,,,,0.00,0.00,0,0,0,-,0.0,0
+41803927,Mohammed Irfan,10521995,Gully Blasters,2,0,,,,0.00,0.00,0,0,0,Right-arm fast,0.0,0

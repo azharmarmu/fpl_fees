@@ -10,7 +10,7 @@ class Season2Meta {
   static const seasonLabel = 'Season 2';
   static const location = 'Vellore';
   static const dateRange = '2 Aug 2026 – 27 Dec 2026';
-  static const totalMatches = 45;
+  static const totalMatches = 48;
   static const totalTeams = 3;
   static const note = 'Current season · fees apply';
 
@@ -191,6 +191,16 @@ const season2WeekAwards = <Season2WeekAward>[
     bestPlayerName: 'Aslam Hashim',
     bestPlayerTeamName: 'OX CC',
     bestPlayerSummary: '24* & 11 · 2/6',
+  ),
+  Season2WeekAward(
+    weekIndex: 17,
+    weekId: '2026-12-06',
+    dateLabel: '6 Dec 2026',
+    bestTeamName: 'Gully Blasters',
+    bestTeamSummary: '2–0',
+    bestPlayerName: 'Azhar Marmu',
+    bestPlayerTeamName: 'Gully Blasters',
+    bestPlayerSummary: '39* & 22',
   ),
 ];
 
