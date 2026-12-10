@@ -190,7 +190,8 @@ List<ScheduledFixture> buildSeasonFixtures() {
     (2026, 11, 15, [(kTeamOx, kTeamAvengers), (kTeamGb, kTeamAvengers), (kTeamOx, kTeamGb)]),
     (2026, 11, 22, [(kTeamOx, kTeamGb), (kTeamOx, kTeamAvengers), (kTeamGb, kTeamAvengers)]),
     (2026, 11, 29, [(kTeamGb, kTeamAvengers), (kTeamOx, kTeamAvengers), (kTeamOx, kTeamGb)]),
-    (2026, 12, 6, [(kTeamOx, kTeamAvengers), (kTeamOx, kTeamGb), (kTeamGb, kTeamAvengers)]),
+    // Week 17 played order (Avengers open vs OX).
+    (2026, 12, 6, [(kTeamAvengers, kTeamOx), (kTeamGb, kTeamAvengers), (kTeamOx, kTeamGb)]),
     (2026, 12, 13, [(kTeamOx, kTeamGb), (kTeamGb, kTeamAvengers), (kTeamOx, kTeamAvengers)]),
     (2026, 12, 20, [(kTeamGb, kTeamAvengers), (kTeamOx, kTeamGb), (kTeamOx, kTeamAvengers)]),
     (2026, 12, 27, [(kTeamOx, kTeamAvengers), (kTeamOx, kTeamGb), (kTeamGb, kTeamAvengers)]),
