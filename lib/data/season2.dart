@@ -10,7 +10,7 @@ class Season2Meta {
   static const seasonLabel = 'Season 2';
   static const location = 'Vellore';
   static const dateRange = '2 Aug 2026 – 27 Dec 2026';
-  static const totalMatches = 51;
+  static const totalMatches = 54;
   static const totalTeams = 3;
   static const note = 'Current season · fees apply';
 
@@ -211,6 +211,16 @@ const season2WeekAwards = <Season2WeekAward>[
     bestPlayerName: 'Anju',
     bestPlayerTeamName: 'Gully Blasters',
     bestPlayerSummary: '19 & 54',
+  ),
+  Season2WeekAward(
+    weekIndex: 19,
+    weekId: '2026-12-20',
+    dateLabel: '20 Dec 2026',
+    bestTeamName: 'Farm Avengers CC',
+    bestTeamSummary: '2–0',
+    bestPlayerName: 'Afzal Afu',
+    bestPlayerTeamName: 'Farm Avengers CC',
+    bestPlayerSummary: '4/2',
   ),
 ];
 
