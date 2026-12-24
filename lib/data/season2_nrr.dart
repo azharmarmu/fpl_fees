@@ -43,6 +43,7 @@ bool _cricHeroesForceScheduledQuota(MatchScorecard match, int inningsIndex) {
     case 'ch_26447419:1': // OX chase (10-over quota; 8.2 ov actual)
     case 'ch_27237715:1': // OX chase
     case 'ch_27770741:0': // GB defend 53/7 (9.4 ov actual)
+    case 'ch_29188021:0': // Week 12 (24 Dec) OX defend 39/7 (8.1 ov actual)
       return true;
     default:
       return false;
@@ -134,9 +135,9 @@ Map<String, Season2NrrTotals> season2NrrFromMatches(
 
 /// Last 5 completed results (Week 13 washouts omitted, matching CricHeroes).
 const _season2Last5 = {
-  kTeamGb: 'W-W-W-L-W',
-  kTeamOx: 'L-L-W-L-L',
-  kTeamAvengers: 'L-L-L-W-W',
+  kTeamGb: 'W-L-W-L-L',
+  kTeamOx: 'W-L-L-W-W',
+  kTeamAvengers: 'L-W-W-L-W',
 };
 
 /// Points + NRR standing rows from seed scorecards (CricHeroes table rules).

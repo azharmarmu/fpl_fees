@@ -73,6 +73,8 @@ String? season2CurrentTeamName(String playerName) {
   }
   // CricHeroes spellings vs auction names.
   byName[_nk('Ajaz')] = kTeamNames[kTeamGb]!;
+  // 24 Dec 2026 MVP export renamed Ajaz to "Mohammed Eajaz".
+  byName[_nk('Mohammed Eajaz')] = kTeamNames[kTeamGb]!;
   return byName[key];
 }
 

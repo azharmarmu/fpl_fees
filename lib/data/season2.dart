@@ -10,13 +10,13 @@ class Season2Meta {
   static const seasonLabel = 'Season 2';
   static const location = 'Vellore';
   static const dateRange = '2 Aug 2026 – 27 Dec 2026';
-  static const totalMatches = 54;
+  static const totalMatches = 57;
   static const totalTeams = 3;
   static const note = 'Current season · fees apply';
 
   /// Shown on schedule / stats — rain, power, buffer weeks.
   static const schedulePolicy =
-      'Week 12 (18 Oct) postponed again — play date TBD (e.g. a holiday weekday). '
+      'Week 12 (18 Oct) was postponed and played on Thu 24 Dec 2026. '
       'VPL Season 2 only on 1 Nov and 8 Nov (no FPL those Sundays). '
       'If a week cannot be played and there is no buffer left: each affected match '
       'is No Result and each team gets 1 point (no reschedule). '
@@ -161,6 +161,16 @@ const season2WeekAwards = <Season2WeekAward>[
     bestPlayerName: 'Munaf Cpm',
     bestPlayerTeamName: 'Farm Avengers CC',
     bestPlayerSummary: 'MVP +6.7 · 25 & 2/3',
+  ),
+  Season2WeekAward(
+    weekIndex: 12,
+    weekId: '2026-12-24',
+    dateLabel: '24 Dec 2026 (rescheduled)',
+    bestTeamName: 'OX CC',
+    bestTeamSummary: '2–0',
+    bestPlayerName: 'Aslam Hashim',
+    bestPlayerTeamName: 'OX CC',
+    bestPlayerSummary: 'MVP +7.9 · 2/7 & 1/10, 3 fielding dismissals',
   ),
   Season2WeekAward(
     weekIndex: 14,
