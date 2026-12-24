@@ -96,12 +96,21 @@ List<FplPlayer> buildSeedPlayers() {
   ];
 }
 
-/// League Week 12 calendar id (18 Oct postponed again — play date TBD).
+/// League Week 12 calendar id (18 Oct postponed again; rescheduled and played 24 Dec 2026).
 const kWeek12PostponedWeekId = '2026-10-18';
 
-/// When Week 12 is rescheduled, set this and update [week12FixturePairings] date in code.
+/// Week 12 rescheduled play date (Thursday 24 Dec 2026).
 /// null = still TBD (fixtures stay on [kWeek12PostponedWeekId] with no results).
-DateTime? get kWeek12RescheduledPlayDate => null;
+/// When set, Week 12 fixtures move to this date with weekId = its calendar id
+/// (2026-12-24), and [buildSeasonWeeks] lists that day as League Week 12.
+DateTime? get kWeek12RescheduledPlayDate => DateTime(2026, 12, 24);
+
+/// Calendar id of the Week 12 play date, e.g. '2026-12-24' (null while TBD).
+String? get kWeek12RescheduledWeekId {
+  final d = kWeek12RescheduledPlayDate;
+  if (d == null) return null;
+  return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
 
 /// Week 12 pairings (slot 1 = opening). Reused when a play date is chosen.
 const week12FixturePairings = <(String, String)>[
@@ -112,8 +121,8 @@ const week12FixturePairings = <(String, String)>[
 
 List<LeagueWeek> buildSeasonWeeks() {
   // Sundays 2 Aug 2026 – 27 Dec 2026.
-  // VPL only: 1 Nov + 8 Nov (no FPL). Week 12 (18 Oct) postponed — date TBD.
-  // 20 numbered league weeks · 40 matches/team (Week 12 unplayed).
+  // VPL only: 1 Nov + 8 Nov (no FPL). Week 12 (18 Oct) postponed — played 24 Dec 2026.
+  // 20 numbered league weeks · 40 matches/team.
   final weeks = <LeagueWeek>[];
   var d = DateTime(2026, 8, 2);
   final end = DateTime(2026, 12, 27);
@@ -126,12 +135,16 @@ List<LeagueWeek> buildSeasonWeeks() {
     final isVplNov8 = d.year == 2026 && d.month == 11 && d.day == 8;
     if (isWeek12Postponed) {
       leagueIndex += 1;
+      final moved = kWeek12RescheduledPlayDate != null;
       weeks.add(LeagueWeek(
         id: id,
         date: d,
-        label: 'League Week $leagueIndex (postponed · date TBD)',
+        label: moved
+            ? 'League Week $leagueIndex (postponed · played 24 Dec)'
+            : 'League Week $leagueIndex (postponed · date TBD)',
         isVpl: false,
-        isLeague: true,
+        // Once rescheduled, the original Sunday carries no fixtures.
+        isLeague: !moved,
       ));
     } else if (isVplNov1) {
       weeks.add(LeagueWeek(
@@ -160,6 +173,17 @@ List<LeagueWeek> buildSeasonWeeks() {
       ));
     }
     d = d.add(const Duration(days: 7));
+  }
+  final play = kWeek12RescheduledPlayDate;
+  if (play != null) {
+    weeks.add(LeagueWeek(
+      id: kWeek12RescheduledWeekId!,
+      date: play,
+      label: 'League Week 12 (rescheduled)',
+      isVpl: false,
+      isLeague: true,
+    ));
+    weeks.sort((a, b) => a.date.compareTo(b.date));
   }
   return weeks;
 }
